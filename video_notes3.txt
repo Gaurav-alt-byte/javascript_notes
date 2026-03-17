@@ -69,6 +69,131 @@ class{
                     super(name , age , place , email);
                     this.role = role;
                 }
+
+                // we can also modify the parent methods using the super keyword
+                write(){
+                    // to enable the parent logic we will use the super keyword
+                    super.write()
+                    // then new logic can be written in the function
+                }
+            }
+        }
+    }
+
+    someother Important techniques in oops
+    {
+        Encapsulation 
+        abstraction 
+        polymorphism
+        inheritance
+
+        Encapsulation{
+            definition
+            {
+                Encapsulation is a fundamental concept in object-oriented programming that involves bundling data and the methods that operate on that data within a single unit, such as a class, and restricting access to some of the object's components to protect the integrity of the data.
+                Encapsulation can be done by two methods
+                1->Closures
+                2-> Classes
+            }
+            Encapsulation with Closures
+            {
+                it means the if we define a function inside another fucntion then the inner function have the access to all the variables of the outer function
+                but the outer function does not have access to the inner one
+                this can be used to create private variables and methods
+
+                code
+                {
+                    function BankAccount(accountNumber, accountHolderName, balance) {
+                        let _accountNumber = accountNumber;
+                        let _accountHolderName = accountHolderName;
+                        let _balance = balance;
+
+                        function showAccountDetails() {
+                            console.log(`Account Number: ${_accountNumber}`);
+                            console.log(`Account Holder Name: ${_accountHolderName}`);
+                            console.log(`Balance: ${_balance}`);
+                        }
+
+                        function deposit(amount) {
+                            _balance += amount;
+                            showAccountDetails();
+                        }
+
+                        function withdraw(amount) {
+                            if (_balance >= amount) {
+                                _balance -= amount;
+                                showAccountDetails();
+                            } else {
+                                console.log("Insufficient Balance");
+                            }
+                        }
+
+                        return {
+                            deposit: deposit,
+                            withdraw: withdraw
+                        };
+                    }
+
+                    let myBankAccount = BankAccount("123456", "John Doe", 1000);
+
+                    myBankAccount.deposit(500); 
+                    // Output: Account Number: 123456 Account Holder Name: 
+                    //John Doe Balance: 1500
+
+                    myBankAccount.withdraw(2000); // Output: Insufficient Balance
+                }
+
+                explanation
+                {
+                    this is s function which holds three 3 privte information account number , account holder name and balance 
+                    and these cannot be accesed directly from outside and 
+                    and one private function that allows us to access these variables
+                }
+
+                Encapsulation with classes{
+
+                    code
+                    {
+                        class BankAccount {
+                            constructor(accountNumber, accountHolderName, balance) {
+                                this.#accountNumber = accountNumber;
+                                this.#accountHolderName = accountHolderName;
+                                this.#balance = balance;
+                            }
+
+                            showAccountDetails() {
+                                console.log(`Account Number: ${this.#accountNumber}`);
+                                console.log(`Account Holder Name: ${this.#accountHolderName}`);
+                                console.log(`Balance: ${this.#balance}`);
+                            }
+
+                            deposit(amount) {
+                                this.#balance += amount;
+                                this.showAccountDetails();
+                            }
+
+                            withdraw(amount) {
+                                if (this.#balance >= amount) {
+                                    this.#balance -= amount;
+                                    this.showAccountDetails();
+                                } else {
+                                    console.log("Insufficient Balance");
+                                }
+                            }
+                        }
+
+                        let myBankAccount = new BankAccount("123456", "John Doe", 1000);
+                        myBankAccount.deposit(500); 
+                        // Output: Account Number: 123456 Account Holder Name: 
+                        //John Doe Balance: 150
+                    }
+                    explanation
+                    {
+                        the private variables are represented by the # in front of them 
+                        in the same wy private methods are also defined like this by adding a # in front of them 
+                        and we cannot access the private variables and methods directly outside the class 
+                    }
+                }
             }
         }
     }
