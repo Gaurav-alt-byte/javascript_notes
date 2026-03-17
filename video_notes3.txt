@@ -1,0 +1,75 @@
+class{
+    definition
+    {
+        this is a much formal way and better way to create objects in this method it is easy to maintain the object and add methods to the object
+    }
+    code
+    {
+        class CreatePencil{
+            constructor()
+            {
+                this.name = name;
+                this.color= color;
+                this.category = category;
+                this.price=price;
+            }
+
+            write(text)
+            {
+                let new_heading = document.createElement("h1");
+                new_heading.textContent = text;
+                new_heading.style.color=this.color;
+                document.body.appendChild(new_heading);
+            }
+            erase()
+            {
+                let all_headings = document.querrySelector("h1");
+                all_headings.forEach((elem) =>{
+                    if(elem.style.color  == this.color)
+                    {
+                        remove();
+                    }
+                })
+            }
+        }
+    }
+
+    extends and super
+    {
+        when we create a class which have same / same+new fields from some other class then we don't have to write the fields again in the new class 
+        here extends saves us 
+
+        code
+        {
+            class user{
+                constructor(name  , age , place , email)
+                {
+                    this.name = name;
+                    this.age=age;
+                    this.place = place;
+                    this.email = email;
+                    this.role  ="user";
+                }
+                write()
+                {
+
+                }
+                get_role()
+                {
+
+                }
+            }
+
+            // here admin will have all the same fields of the user but there will be new some new fields which can be added up with the help of the super
+            // the use of the super is done to initiate the parent fields after using the super keyword then only we can use the this keyword
+            class admin extends user{
+                consturctor (name , age, place , email , role)
+                {
+                    // before super we cannot use the this keyword
+                    super(name , age , place , email);
+                    this.role = role;
+                }
+            }
+        }
+    }
+}

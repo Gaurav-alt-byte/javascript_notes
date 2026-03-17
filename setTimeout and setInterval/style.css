@@ -1,0 +1,169 @@
+/* RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b0d17; /* Deep Space Blue/Black */
+    color: #d0d6f9; /* Soft White/Blue */
+    font-family: 'Courier New', Courier, monospace; /* Terminal vibe */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CONTAINER CARD */
+.mission-control-container {
+    background-color: #15192b;
+    border: 2px solid #383b4b;
+    padding: 2rem;
+    width: 450px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    border-bottom: 1px solid #383b4b;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+.system-status {
+    font-size: 0.8rem;
+    color: #00ff88; /* Success Green */
+    margin-top: 5px;
+}
+
+/* COUNTDOWN SCREEN */
+.main-display {
+    background-color: #000;
+    border: 2px solid #333;
+    color: #ff3333; /* LED Red */
+    text-align: center;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: #555;
+}
+
+#countdown-display {
+    font-size: 4rem;
+    margin-top: 5px;
+}
+
+/* TELEMETRY GRID */
+.telemetry-panel {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.telemetry-box {
+    background: #1c2135;
+    padding: 10px;
+    width: 48%;
+    text-align: center;
+    border: 1px solid #383b4b;
+}
+
+.telemetry-box p {
+    font-size: 0.7rem;
+    color: #888;
+}
+
+.telemetry-box span {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #00d9ff; /* Cyan */
+}
+
+/* BUTTONS */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+button {
+    flex: 1;
+    padding: 15px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+#start-btn {
+    background-color: #004d40;
+    color: #00ff88;
+    border: 1px solid #00ff88;
+}
+
+#start-btn:hover {
+    background-color: #00796b;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+#start-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+#abort-btn {
+    background-color: #4a0000;
+    color: #ff3333;
+    border: 1px solid #ff3333;
+}
+
+#abort-btn:hover {
+    background-color: #7f0000;
+    box-shadow: 0 0 10px #ff3333;
+}
+
+/* LOGS */
+.log-container {
+    background: #000;
+    height: 150px;
+    overflow-y: auto; /* Scroll if too many messages */
+    padding: 10px;
+    border: 1px solid #333;
+    font-size: 0.8rem;
+}
+
+.log-container h3 {
+    color: #666;
+    font-size: 0.7rem;
+    margin-bottom: 5px;
+}
+
+#mission-log {
+    list-style: none;
+}
+
+#mission-log li {
+    padding: 2px 0;
+    border-bottom: 1px solid #111;
+}
+
+.label-secondary{
+    font-size: 0.8rem;
+    color:#00ff88;
+}

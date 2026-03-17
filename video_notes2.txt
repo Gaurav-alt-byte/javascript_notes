@@ -1,0 +1,357 @@
+DOM manipulation
+{
+    definition
+    {
+        DOM stands for document object model
+        with the help of DOM we can modify the content on page(including style , structure , content ) via javascript code
+    }
+    process
+    {
+        selecting element
+        {
+            definition
+            {
+                used for selecting HTML elements using javascript code;
+            }
+        }
+        text manipulation
+        {
+            manipulation of text of a element is called the text manipulation
+            it can be done via 
+            innerText;
+            innerHTML;
+            TextContent;
+        }
+        attribute-manipulation
+        {
+            it is the process by which the attributes of a element can be altered
+            it can be done via 
+            getAttribute;
+            setAttribute;
+            removeAttribute;
+        }
+        dynamic DOM-manipulation
+        {
+            the life cycle of a dynamic element
+            create -> configure -> append
+        }
+        altering-css
+        {
+            adding classname;
+            changing style ;
+        }
+    }
+    selecting elements
+    {
+        getElementById -> (quite old not frequently used)
+        getElementsByClassName;->((quite old not frequently used))
+        querySelector -> (modern development tech)
+        querySelectorAll -> (modern development tech )
+    }
+    getElementById{
+        definition
+        {
+            it can select the HTML element only when it have the id
+        }
+        code
+        {
+            let ele = document.getElementById("Id");
+            console.log(ele); // here it's all property can be accessed;
+            // sometimes console.log does not work we choose console.dir 
+            console.dir(ele);
+        }
+    }
+    getElementsByClassName
+    {
+        definition
+        {
+            it helps us to select elements with the same class  
+            it returns a array like structure;
+        }
+        code
+        {
+            let ele = document.getElementsByClassName("class");
+            console.log(ele);
+        }
+    }
+    querySelector
+    {
+        definition
+        {
+            it return the first element of that type which is passes in the argument;
+        }
+        code
+        {
+            let ele = document.querySelector("h1");
+        }
+    }
+    querySelectorAll{
+        definition
+        {
+            it returns a node list of the elements of the requird type
+        }
+        code
+        {
+            let ele = document.querySelectorAll("h1");
+        }
+    }
+
+    Text-manipulation
+    {
+        definition
+        {
+            we don't have to remember any of the method just think it of like a key-value pair 
+        }
+        methods
+        {
+            innerHTML;
+            innerText;
+            TextContent;
+        }
+        innerHTML
+        {
+            it allows us to inject HTML to a selected element;
+        }
+        code
+        {
+            let h1 = document.querySelector("h1");
+            h1.innerHTML = <i>hey</i>;
+        }
+        innerText , TextContent
+        {
+            works same by changing the text content of the element;
+        }
+    }
+    Attrtibute-manipulation
+    {
+        setAttribute
+        {
+            definition
+            {
+                direct property manipulation is preffered over the setAttribute because the direct property manipulation is faster than
+                set attribute but it is still requird for the custom data attribute
+
+                custom-data-attribute
+                {
+                    custom data attribute are the industry based standard way to store private custom data directly on the HTML elements
+                    they allow you to attach meatadata to the DOM without needing non-standard attribute
+                }
+                alternative
+                {
+                    dataset can be also used for setting custom data attribute to the elements
+                    but setAttribute is powerful for setting up the dynamic key names
+                }
+            }
+            custom-data-attribute
+            {
+                task
+                {
+                    a piece of info is loaded from backend inject it into form of custom data attribute in HTML of element
+                }
+                code
+                {
+                    const buyBtn = document.querySelector(".buy-now");
+                    const productInfo = {
+                        id: 505,
+                        category: "electronics",
+                        region: "NA"
+                    };
+                    butBTn.setAttribute('data-product-id' , productInfo.id);
+                    butBTn.setAttribute('data-product-category' , productInfo.category);
+                    butBTn.setAttribute('data-product-region' , productInfo.region);
+                }
+            }
+            Dynamic-keys
+            {
+                function addcustomdata(ele , key , data)
+                {
+                    const fullAttributeName = `-data-${name}` ;
+                    ele.setAttribute(fullAttributeName , data);
+                }
+                const car = document.createElement("div");
+                addcustomdata(car ,'speed' , 'data');
+            }
+        }
+        getAttribute
+        {
+            definition
+            {
+                it is used for retriving the attribute value from a element
+            }
+        }
+        removeAttribute
+        {
+            definition
+            {
+                it is used for removing the attribute from the element
+            }
+        }
+    }
+    Dynamic-DOM-manipulation
+    {
+        definition
+        {
+            it is the precess of creating and deleting HTML elements on the fly withoud actually writing them up in your HTML file
+        }
+        stages
+        {
+            creation->createElement
+            configuration
+            Addition
+        }
+        createElement
+        {
+            definition
+            {
+                it is the fundamental factory method of the DOM as it does not touch the rendered page 
+                it creates a legitmate DOM node object in the browser memory (RAM) specficially in the heap
+                it is unattached (no parents ) untill attached to a element
+            }
+            uses
+            {
+                performance : the reflow trap
+                the builder function
+
+            }
+            alternative
+            {
+                innerHTML can used for the same purpose but it is not preffered because it creates a loop hole for hackes to inject faulty
+                scripts
+                as it forces browser to run HTML praiser means if the user input a script the innerHTML might execute it 
+                but hackers cannot directly use the script tag inside the innerHTML so they use attribute to inject scripts
+            }
+
+            reflow-trap
+            {
+                when we add elements one-by-one which are vissible on screen can cause browser to calculate the layout geometery again and again
+                this is called reflow or layout thrashing
+                to prevent this we use a method called batching
+
+                batching-using-document-fragment
+                {
+                    definition
+                    {
+                        documentfragment is a light weight container it acts like a temperoary virtual DOM we add everything to that 
+                        documentfragment then in one go we attach that fragment to the main DOM;
+                    }
+                    code
+                    {
+                        const list = document.querySelector("ul");
+                        const fragement = document.createDocumentFragment();
+                        for(let i =0 ;i<100 ;i++)
+                        {
+                            const li = document.createElement('li');
+                            li.TextContent= `${i}`;
+                            fragement.appendChild(li);
+                        }
+                        list.appendChild(fragement);
+                    }
+                }
+            }
+        }
+        append
+        {
+            definition
+            {
+                after creating the elements in virtual DOM we need to commit them to the actual DOM
+                then for this we need append / appendChild
+            }
+            methods
+            {
+                append (accepts multiple arrgument  , appends node objects and strings , modern way);
+                appendChild (accepts single arrgument , appends node objects , old way);
+            }
+            code
+            {
+                appendChild
+                {
+                    const list = document.querySelector("ul");
+                    const fragement = document.createDocumentFragment();
+                    for(let i =0 ;i<100 ;i++)
+                    {
+                        const li = document.createElement('li');
+                        li.TextContent= `${i}`;
+                        fragement.appendChild(li);
+                    }
+                    list.appendChild(fragement);
+                }
+                append
+                {
+                    const list = document.querySelector("ul");
+                    const fragement = document.createDocumentFragment();
+                    for(let i =0 ;i<100 ;i++)
+                    {
+                        const li = document.createElement('li');
+                        li.TextContent= `${i}`;
+                        fragement.append(li);
+                    }
+                    list.append(fragement);
+                }
+            }
+
+        }
+    }
+    styling
+    {
+        definition
+        {
+            DOM manipulation can be also used for altering the css properties of the element;
+        }
+        code
+        {
+            tdstatus.style.color="green";
+        }
+    }
+
+    classList manipulation
+    {
+
+    }
+}
+
+
+///// Event and Event handling /////
+
+Events
+{
+    definition
+    {
+        in the context of the web development the events can be assumed to be as a signal generated by user.
+        and when we do something as a reaction to them the that is called the event handling
+    }
+    Important-Event-Handelers
+    {
+        Mouse-Events
+        {
+            click
+            dblclick
+            mousedown
+            mouseup
+            mousemove
+            mouseenter
+            mouseleave
+            context menu
+        }
+        keyboard events
+        {
+            keydown
+            keyup
+            keypress
+        }
+        form and input events
+        {
+            submit 
+            focus 
+            blur 
+            input 
+            change
+        }
+        windown and document events
+        {
+            DOM content loaded
+            load 
+            resize 
+            scroll
+        }
+    }
+}

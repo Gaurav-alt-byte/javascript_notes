@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f0f2f5; }
+        
+        /* Form Styling */
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #0056b3; }
+
+        /* Container for the cards */
+        #cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* The Generated Card Styling */
+        .card {
+            background: white;
+            width: 250px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%; /* Circle image */
+            object-fit: cover;
+            border: 3px solid #007bff;
+        }
+        .card h3 { margin: 10px 0 5px 0; }
+        .card p { margin: 5px 0; color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <form id="userForm">
+        <h3>Create Profile</h3>
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="text" id="job" placeholder="Profession" required>
+        <input type="email" id="email" placeholder="Email Address" required>
+        <input type="url" id="imgUrl" placeholder="Image URL" required>
+        <button type="submit" id="submit">Generate Card</button>
+    </form>
+
+    <div id="cards-container"></div>
+    <script src="card.js"></script>
+    
+</body>

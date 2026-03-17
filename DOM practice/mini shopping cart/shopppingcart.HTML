@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Shopping Cart Practice</title>
+    <style>
+        body { font-family: sans-serif; display: flex; gap: 50px; padding: 20px; }
+        .container { border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 300px; }
+        .product, .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; padding: 10px; background: #f9f9f9; }
+        button { cursor: pointer; padding: 5px 10px; }
+        .remove-btn { background: #ff4d4d; color: white; border: none; margin-left: 10px; }
+        .add-btn { background: #4CAF50; color: white; border: none; }
+        #total-price { font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="product-list">
+        <h2>Products</h2>
+        <div class="product">
+            <span>Mechanical Keyboard - $100</span>
+            <button class="add-btn" data-name="Mechanical Keyboard" data-price="100">Add</button>
+        </div>
+        <div class="product">
+            <span>Gaming Mouse - $50</span>
+            <button class="add-btn" data-name="Gaming Mouse" data-price="50">Add</button>
+        </div>
+        <div class="product">
+            <span>27" Monitor - $300</span>
+            <button class="add-btn" data-name="27in Monitor" data-price="300">Add</button>
+        </div>
+    </div>
+
+    <div class="container" id="my_cart">
+        <h2>Your Cart</h2>
+        <ul id="cart-list" style="list-style: none; padding: 0;">
+            </ul>
+        <p>Total: $<span id="total-price">0</span></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

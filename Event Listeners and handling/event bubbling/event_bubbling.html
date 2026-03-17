@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <style>
+            body { font-family: sans-serif; padding: 20px; background-color: #333; color: white; }
+            
+            #controls { margin-bottom: 20px; }
+            button { padding: 8px 15px; cursor: pointer; border: none; border-radius: 4px; font-weight: bold;}
+            
+            /* The Main Container - THE ONLY PLACE YOU CAN LISTEN */
+            #task-board {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 20px;
+                background-color: #444;
+                min-height: 300px;
+                border-radius: 8px;
+            }
+
+            /* The Card Styling */
+            .task-card {
+                background: white;
+                color: black;
+                padding: 15px;
+                border-radius: 6px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                transition: all 0.2s;
+            }
+
+            /* Styles for dynamic changes */
+            .completed { background-color: #d4edda; opacity: 0.6; text-decoration: line-through; }
+            .urgent { border: 3px solid red; font-weight: bold; }
+
+            /* Action Buttons */
+            .btn-group { display: flex; gap: 5px; }
+            .btn-done { background-color: #28a745; color: white; }
+            .btn-urgent { background-color: #ffc107; color: black; }
+            .btn-delete { background-color: #dc3545; color: white; }
+        </style>
+    </head>
+    <body>
+
+        <div id="controls">
+            <button id="add-btn" style="background: white;">+ Add Random Task</button>
+        </div>
+
+        <div id="task-board"></div>
+        <script src="script.js"></script>
+    </body>
+
+</html>

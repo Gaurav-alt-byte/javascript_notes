@@ -1,0 +1,1102 @@
+scope of the variables 
+{
+    let{
+        . scope of let is just inside the block or we can say that is block scoped
+        . if it is declared inside the function then it can be accessed any where in the function (it should be at the top level of the function)
+        . and inside a function if it is declared in a if / else block then it is subjected to use only there
+
+        point regarding redeclration{
+            you can't redeclare any variable with the same name
+        }
+        . we can only change the previous value
+    }
+    var{
+        var just respect for the function it means it is function scoped
+        if it is not defined in any function then it's scope is global
+
+        regarding redeclration{
+            we can redeclare variable with the same name 
+            and can also modify the value
+
+            for example 
+            inside a function there is a if/else block inside that the var variable is defined then still it can be used throught the function
+        }
+
+        we generally avoid using the var type 
+    }
+
+    const{
+        their values cannot be changed and their value need to be intialized at the same time of the declaration
+
+        regarding redeclration{
+            we cannot redeclare any variable with the same name 
+        }
+    }
+}
+temporal dead zone 
+{
+    very important topic
+    definition
+    { 
+        the time between the starting of the scope and declaration of variable;
+    }
+
+    look at this snippet of the code 
+    {
+        console.log(a);
+        (var_type)a=12;
+        other language{
+            it will produce an error saying a is not defined ;
+        }
+        JavaScript{
+            depending upon the var_type JavaScript will procedd;
+            if (var_type == let || var_type == const)
+            {
+                output
+                {
+                    "cannot access 'a' before the initialization"
+                    somehow JavaScript knows that the compiler will encounter 'a' (hoisting);
+                }
+            }
+            else if(var)
+            {
+                output
+                {
+                    "undefined"
+                }
+                var acts differently ;
+                var don't have a temporal dead zone;
+            }
+        }
+    }
+}
+hoisting 
+{
+    definition
+    {
+        when we define a variable in JavaScript it gets broken in two parts ;
+    }
+    for example
+    let a =12;
+    {
+        let a ;
+        a=12;
+    }
+    var b = 12;
+    {
+        var b = undefined;
+        b = 12;
+    }
+    so the first parts moves to the top of scope;
+    and later on value gets set;
+    it is quite controversial on the internet as some people say that the const and let don't undergo hoisting 
+    but according to me they undergo hositing ;
+
+    as we previously saw when we try to access the let type  variable in temporal dead zone we get a error message
+    "cannot access'a' before  initialization"
+}
+
+practice-que-mod1
+{
+    q1
+    {
+        code
+        {
+            var x =1;
+            {
+                var x =2;
+            }
+            console.log(x);
+        }
+        output
+        {
+            output ==2;
+            explanation
+            {
+                as var is function scoped and for those curly bracket enclosed var does not correspond to any function hence 
+                it's value will get channged globally and it will give output ==2  
+            }
+        }
+    }
+
+    q2
+    {
+        code
+        {
+            let a =10;
+            {
+                let a =12;
+                console.log("insied : " , a);
+            }
+            console.log("outside :" , a);
+        }
+        output
+        {
+            12
+            10
+        }
+        explanation
+        {
+            as the let is block scoped so the curly brace enclosed a will not affect the globally defined 'a'
+        }
+    }
+}
+
+
+
+//////////////////////////////////////////// section -2 ////////////////////////////////////////////
+
+data types + type system
+{
+    there are two type of  data types;
+    primitive ;
+    refrence;
+    primitive
+    {
+        definition
+        {
+            these are the simple datatypes which gets stored in system stack and when we try to access them we get the actual value;
+            types
+            {
+                .number ;
+                .string ;
+                .bool ;
+                .undefined ;
+                .null;
+                .Symbol ;
+                .BigInt ;
+            }
+            for example
+            {
+                code
+                {
+                    let a =  12;
+                    let b = a;
+                    console.log(b);
+                }
+                output
+                {
+                    12
+                }
+                explanation
+                {
+                    here the output is 12 because when we use '=' operator on a primitive datatype it copies the value
+                }
+            }
+            symbol -datatype
+            {
+                definition
+                {
+                    the main purpose of the Symbols is to create unique objects keys to avoid name collision in the classes
+                }
+                for example
+                {
+                    let user = {
+                        name : "gaurav" ,
+                        id : 101
+                    };
+                    user.id="admin"; //// very dangerous to perform such type of operation as it can overwrite the previous written data
+                    correct way{
+                        let user = {
+                            name : "gaurav",
+                            id : 101
+                        };
+                        const  myuserid = symbols("id"); // this creates the key without overwritting the any previous one with the same name 
+                        user[myuserid]="admin"; // setting it's value 
+
+                        console.log(user.id);
+                        console.log(user[myuserid]);
+                    }
+
+                    final-object-look{
+                        while we end up adding our own class inside the object the object will change  in the following way 
+
+                        let user = {
+                            name : "gaurav";
+                            id : 101;
+                            [symbol(id)]= "admin"
+                        }
+                        important-point
+                        {
+                            when we define our field inside the object using the symbol
+                            so the string we pass with symbol("string passed") is the description of the newly created key in the object
+
+                        }
+                    }
+                }
+            }
+        }
+    }
+    refrence
+    {
+        definition
+        {
+            these are the complex datatypes in which their name is stored inside a stack and their actual values is stored inside a heap;
+            while using '=' operator between two refrence types
+        }
+        types
+        {
+            .array;
+            .object;
+            .function ;
+        }
+        for example
+        {
+            code
+            {
+                let object_1 = {name: "gaurav"};
+                let object_2 = object_1;
+                object_2.name="zenitsu";
+                console.log(object_1.name);
+            }
+            output
+            {
+                zenitsu
+            }
+            explanation
+            {
+                as when we used the '=' we copied the object 1 address inside the object_2 and then we modified the name using the . operator
+            }
+        }
+    }
+}
+
+//////////////////////////// operators //////////////////////////// 
+operators
+{
+    imp-operators
+    {
+        .typeof ;
+        instanceof ;
+    }
+    typeof{
+        definition
+        {
+            important operator for checking the type of primitive data types 
+        }
+        code 
+        {
+            let a =12;
+            console.log(typeof a);
+        }
+        output{
+            number
+        }
+        quircks
+        {
+            for array it show the object type;
+            for NULL also it show the object type ;
+            for NaN it shows the number
+        }
+    }
+
+    instanceof{
+        definition
+        {
+            typeof is for primitive but the instanceof is for refrence(object , function , array)
+            it works by checking the from where the object belongs to 
+        }
+        code
+        {
+            let a =[];
+            console.log(a instanceof);
+        }
+        output
+        {
+            Array 
+        }
+
+    }
+}
+
+/////////////// loop /////////////
+loops
+{
+    types{
+        for of;
+        for in ;
+        for ;
+        while ;
+        foreach;
+    }
+
+    for of
+    {
+        purpose
+        {
+            this loop is used for iterating over the values in the vector , string and maps
+            not preffered for objects (still we can interate keys values enteries);
+        }
+        syntax
+        {
+            vector 
+            {
+                let nums = [1,3,4,5,6];
+                for(const val of nums)
+                {
+                    console.log(val);
+                }
+            }
+            maps
+            {
+                const sensormap = new map();
+                sensormap.set(`temp` , 24.5);
+                sensormap.set(`pressure` ,101);
+                for(const [key ,val] of sensormap)
+                {
+                    console.log(key , val);
+                }
+            }
+            objects
+            {
+                keys
+                {
+                    let motor = {
+                        power : 500,
+                        type : "induction"
+                    };
+                    for(const key of Object.keys(motor))
+                    {
+                        console.log(key);
+                    }
+                }
+                values
+                {
+                    let motor = {
+                        power : 500,
+                        type : "induction"
+                    }; 
+                    for(const val of objects.values(motor))
+                    {
+                        console.log(val);
+                    }
+                }
+                enteries
+                {
+                    let motor = {
+                        power : 500,
+                        type : "induction"
+                    };
+                    for(const [key , val] of object.enteries(motor))
+                    {
+                        console.log(`${key} : ${val} `);
+                    }   
+                }
+            }
+        }
+    }
+
+    for in 
+    {
+        use{
+            used for traverssing the keys of object
+        }
+        code
+        {
+            let user = {
+                name : "gaurav",
+                id : "24JE0269",
+                branch : "Mechanical",
+                cgpa : 8
+            };
+            for(const key in user)
+            {
+                console.log(key);
+            }
+        }
+        output
+        {
+            name
+            id
+            branch
+            cgpa
+        }
+    }
+
+    foreach
+    {
+        it return undefined;
+        we cannot use it on objects ;
+        for using on object they need to get converted in Array;
+        code
+        {
+            const v =[12.5 , 10.5  , 2400 , 330];
+            v.forEach((volt) => {
+                if(volt <=100)
+                {
+                    console.log("safe operation");
+                }
+                else
+                {
+                    console.log("hazard");
+                }
+            });
+
+            object
+            {
+                const filters = {
+                    category: 'electronics',
+                    sort: 'price_asc',
+                    limit: 10
+                }; 
+                const filtersparam =[];
+                Object.entries(filters).forEach(([key , val ])=> {
+                    filtersparam.push([key , val]);
+                });
+
+                console.log(filtersparam);
+            }
+        }
+        output
+        {
+            safe operation
+            safe operation
+            hazard
+            hazard
+
+            object
+            {
+                [
+                [ 'category', 'electronics' ],
+                [ 'sort', 'price_asc' ],
+                [ 'limit', 10 ]
+                ]
+
+            }
+        }
+    }
+}
+///////////////////// functions /////////////////////
+
+functions
+{
+    defining - functions
+    {
+        1
+        {
+            function func(param)
+            {
+
+            }
+        }
+        2(function-expression)
+        {
+            let func = function (param)
+            {
+
+            }
+        }
+
+        3 using- "=>"
+        {
+            let func = (param) =>
+            {
+                body
+            }
+        }
+    }
+    higher-order-functions
+    {
+        definition
+        {
+            these are the functions which takes another function as a argument or their return type is a function
+            and the fucntion which is passed as an argument is also know as the "callback";
+        }
+        common-HOF
+        {
+            map();
+            filter();
+            reduce();
+            forEach();
+            find();
+        }
+        .map()
+        {
+            definition
+            {
+                .map() creates a new array by calling a specific function on every elmenet in the parent array ;
+                it is the main tool for data transformation;
+                return type -> new array;
+            }
+            use-cases
+            {
+                API data formatting;
+                price formatting;
+                rendering lists;
+            }
+            API-data-formation
+            {
+                definition 
+                {
+                    before understanding What is API data formation 
+                    first we need to understand what is the process going on 
+                    we can brake it into 4 parts 
+                    1 the front end send a request package to the backend(Gatekeeper of the database)
+                    2 then the backend ask for the data to the database;
+                    3 after retriving it from the database the backend convert it into json format 
+                    4 then for rendering it into frontend the frontend perform API data formation
+                }
+                code
+                {
+                    const apiresponse = [
+                            { id: 101, fName: "Amit", lName: "Sharma", role: "admin", version: 1 },
+                            { id: 102, fName: "Priya", lName: "Verma", role: "user", version: 5 }
+                    ];
+                    const uiusers = apiresponse.map((user) =>
+                    {
+                        return {
+                            id :user.id,
+                            Fullname : `${user.fName} ${user.Name}`;
+                            isvip : (user.role === "admin" )
+                        };
+                    });
+                    console.log(uiusers);
+                }
+            }
+        }
+
+        .filter() {
+            definition
+            {
+                .filter creates a new array containing all the elements that passes a specific test (when callback return true )
+                if the callback return false the element is excluded ;
+                return array ->new array;
+            }
+            uses 
+            {
+                the search bar ;
+                deleting an item;
+                data sanitization ;
+            }
+            code
+            {
+                basic
+                {
+                    const nums = [2 ,3 , 4, 5, 6,8];
+                    const even = nums.filter((num) => num %2 === 0);
+                    console.log(even);
+                }
+                search-bar
+                {
+                    task 
+                    {
+                        You have a list of products, and the user types "phone" into the search box.
+                        You need to update the UI to show only items that match that text
+                    }
+
+                    code
+                    {
+                        const products = [
+                            { name: "iPhone 13", category: "mobile" },
+                            { name: "Samsung TV", category: "electronics" },
+                            { name: "Headphones", category: "audio" },
+                            { name: "iPhone Case", category: "mobile" }
+                        ];
+                        const search = "iPhone";
+                        const search_result = products.filter((product) => {
+                            return product.name.includes(search) ;
+                        });
+                        console.log(search_result);
+                    }
+                    output
+                    {
+                        [
+                            { name: 'iPhone 13', category: 'mobile' },
+                            { name: 'iPhone Case', category: 'mobile' }
+                        ]
+                    }
+                }
+                deleting a item
+                {
+                    task
+                    {
+                        when the user comment delete button next to the shopping cart we actually don't delete the item from the memory
+                        we create a new list which does not contain that item 
+                    }
+                    code
+                    {
+                        const cartItems = [
+                            { id: 1, name: "Shoes" },
+                            { id: 2, name: "Shirt" }, // User wants to delete this (ID: 2)
+                            { id: 3, name: "Hat" }
+                        ];
+                        const id_delete = 2;
+                        const updated = cartItems.filter((items) =>
+                        {
+                            return items.id !== id_delete;
+                        });
+                        console.log(updated);
+                    }
+                    output
+                    {
+                        [ { id: 1, name: 'Shoes' }, { id: 3, name: 'Hat' } ] 
+                    }
+                }
+                data-sanitization
+                {
+                    task
+                    {
+                        sometimes the backend send bad data such as NULL/ inactive users and if we try to render them it will crash the ui
+                        so we need to filter them out
+                    }
+                    code
+                    {
+                        const rawUsers = [
+                            { name: "Amit", isActive: true },
+                            { name: "Rahul", isActive: false }, // Inactive user
+                            { name: "Sneha", isActive: true }
+                        ];
+                        const active_user = rawUsers.filter((user) => {
+                            return user.isActive ;
+                        })
+                        console.log(active_user);
+                    }
+                }
+            }
+        }
+
+        reduce()
+        {
+            definition
+            {
+                .reduce()  executes a reducer function on each element of the array resulting in a single output value ;
+                . reduce() can return anything (a number , string , array , object);
+                . it takes two arrguments ( callback , initial value);
+                callback(acc , current );
+                return type ->single value;
+            }
+            analogy
+            {
+                think it of like a cashier in a superstore
+                1 accu -> sum till now;
+                2 curr -> current object price
+                3 initial -> intial total 
+            }
+            uses
+            {
+                shopping cart total ;
+                state normalization;
+            }
+            shopping-cart-total{
+                task
+                {
+                    to display total at the checkout
+                }
+                code
+                {
+                    const cart = [
+                        { name: "Shoes", price: 500 },
+                        { name: "Shirt", price: 200 },
+                        { name: "Hat", price: 100 }
+                    ];
+                    const total = cart.reduce((total , item) =>
+                    {
+                        return total + item.price;
+                    } , 0);
+                    console.log(total);
+                }
+                output
+                {
+                    800;
+                }
+            }
+        }
+        find()
+        {
+            definition
+            {
+                .find() returns the value of the first element in the provided array that satisifies the testing function
+                if no value found returns undefined;
+                return type -> item
+            }
+            uses
+            {
+                dynamic routing ;
+                config / settings lookup;
+            }
+            dynamic routing
+            {
+                task
+                {
+                    you are building a User Profile page (/user/102). 
+                    You have a list of user data loaded in your app's memory (Redux/Context), 
+                    and you need to grab the specific object for the user currently being viewed.
+                }
+                code
+                {
+                    const users = [
+                        { id: 101, name: "Amit", role: "admin" },
+                        { id: 102, name: "Priya", role: "user" }, // Target
+                        { id: 103, name: "Rahul", role: "user" }
+                    ];
+                    const target_id = 102;
+                    const target = users.find((user) => {
+                        return user.id===target_id ;
+                    });
+                    console.log(target);
+                }
+                output
+                {
+                    { id: 102, name: 'Priya', role: 'user' }
+                }
+            }
+        }
+        .sort()
+        {
+            definition
+            {
+                in JavaScript the sort function works quite differently because it first converts the element into string and then it compare them
+                according to thier lexicographical order
+                to prevent this we use a callback
+                it modifies the actual array
+                return type -> refrence
+            }
+            code
+            {
+                ascending order
+                {
+                    const nums  = [2 ,4, 3, 5, ,7, 8];
+                    nums.sort( ( a ,b ) =>
+                    {
+                        return a-b;
+                    });
+                }
+                descending order
+                {
+                    const nums  = [2 ,4, 3, 5, ,7, 8];
+                    nums.sort( ( a ,b ) =>
+                    {
+                        return b-a;
+                    });   
+                }
+            }
+        }
+        .some
+        {
+            definition
+            {
+                checks if at least one element in the array passes the test 
+                return type -> boolean
+            }
+            code
+            {
+                task
+                {
+                    You have a user with a list of roles. 
+                    You want to show the "Admin Dashboard" button if they have either 'admin' or 'super-editor' access
+                }
+                code
+                {
+                    const userRoles = ["viewer", "editor", "guest"];
+                    const allowedRoles = ["admin", "super-editor"];
+                    const has_access = userRoles.some((user) => {
+                        return user === "admin" || user === "super-editor";
+                    })
+                    console.log(has_access);
+                }
+            }
+        }
+        .every
+        {
+            definition
+            {
+                checks if all the elements in the array pass the test 
+                return ->boolean;
+            }
+            uses
+            {
+                submit button should remain disabled till all the fields are filled
+            }
+            code
+            {
+                const formFields = [
+                    { field: "username", value: "Rahul", valid: true },
+                    { field: "email", value: "rahul@gmail", valid: true },
+                    { field: "password", value: "", valid: false } // Password is empty!
+                ];
+                const has_access = formFields.every((fields) => {
+                    return fields.valid === true;
+                });
+                console.log(has_access);
+            }
+        }
+        chaining-concept
+        {
+            definition
+            {
+                chaining is simpply the practice of connecting multiple higher order functions together in a single constinous line of code
+                it prevents the cpu cycles
+            }
+            types
+            {
+                there are few types of chaining which need to be convered
+            }
+            code
+            {
+                task
+                {
+                    you have a list of products you want to display those that are in stock
+                }
+                code
+                {
+                    const products = [
+                        { name: "Laptop", price: 1000, inStock: true },
+                        { name: "Mouse", price: 20, inStock: false }, // Out of stock
+                        { name: "Keyboard", price: 50, inStock: true }
+                    ];
+                    const ava = products.filter((product) => product.inStock).map((item) => item.name);
+                    console.log(ava);
+                }
+                output
+                {
+                    [ 'Laptop', 'Keyboard' ]
+                }
+            }
+        }
+        ///// pure and impure functions 
+        pure-functions{
+            definition
+            {
+                -> for the same input the output of the fucntion does not changes the output will be same for a input whatever the condition it is;
+                -> it does not changes anything outside of it's scope;
+                -> map is a pure function as it does not change the actual array it creates a new one
+            }
+            code
+            {
+                fucntion calculateGst(price) =>{
+                    return price*0.8;
+                }
+            }
+        }
+        impure-functions
+        {
+            definition
+            {
+                which violates any of the give rule below
+                rules
+                {
+                    -> for the same input the output of the fucntion does not changes the output will be same for a input whatever the condition it is;
+                    -> it does not changes anything outside of it's scope;
+                    ->sort is a impure function as it does not return a new array as it modifies the old array;
+                }
+                it can modify the things outside of it's scope ;
+            }
+        }
+    }
+    closure and lexical-scoping
+    {
+        closure
+        {
+            definition
+            {
+                it means the if we define a function inside another fucntion then the inner function have the access to all the variables of the outer function
+                but the outer function does not have access to the inner one
+            }
+            code{
+                function init()
+                {
+                    let name = "gaurav";
+                    function inner()
+                    {
+                        let a =3;
+                        console.log(name);
+                    }
+                    inner();
+                    console.log(a);
+                }
+                init();
+                output
+                {
+                    gaurav 
+                    but the will not be printed as the init fuction cannot access the a 
+                }
+            }
+        }
+
+        lexical-scoping
+        {
+            definition
+            {
+                when a function return the another fuction then not only just the function but it's complete lexical scope gets returned
+                so the inner function can still remember the variables of the outer functions even after the outer function gets finished or returned
+
+                it is possible due to formation of the backlink as whenever the javascript sees a closure it stores the data in [[environment]] and this prevent the access to the outer function
+            }
+            uses
+            {
+                ->data encapsulation 
+                -> memoization
+            }
+            code
+            {
+                function init()
+                {
+                    let name = "gaurav";
+                    function inner()
+                    {
+                        console.log(name);
+                    }
+                    return inner ;
+                }
+                const myfunc = init();
+                myfunc();
+
+                output{
+                    gaurav
+                    this will be still able to print gaurav even after the calling of the outer function
+                }
+            }
+        }
+    }
+}
+
+//////////////////// Array ///////////
+
+array
+{
+    array-methods
+    {
+        ->unshift
+        ->shift
+        ->slice
+        ->splice
+        searching-methods
+        {
+            ->includes
+            ->indexof
+            ->findIndex
+        }
+        other imp
+        {
+            flattening
+            reverse
+            join
+            ...
+        }
+    }
+    unshift
+    {
+        use
+        {
+            adds the element in the front of the array;
+            T.c - > O(n);
+        }
+    }
+    shift
+    {
+        use{
+            delete the element from the front of the Array
+            T.C = O(n);
+        }
+    }
+    slice
+    {
+        use
+        {
+            it is a pure function it returns the shallow copy of some part of the Array
+            use
+            {
+                copying the state before modifying it
+            }
+        }
+        code
+        {
+            const galaxies = ["Andromeda", "Milky Way", "Triangulum", "Whirlpool"];
+
+            // Get index 1 up to (but not including) 3
+            const localGroup = galaxies.slice(1, 3); 
+
+            console.log(localGroup); // ["Milky Way", "Triangulum"]
+            console.log(galaxies);   // Original remains UNCHANGED (Pure)
+        }
+    }
+
+    splice
+    {
+        definition
+        {
+            deletes element from the array and optionally inserts new ones at thier places;
+            return -> an array of the deleted elements
+        }
+        code
+        {
+            const stars = ["Sun", "Sirius", "Betelgeuse", "Rigel"];
+
+            // Start at index 1, remove 2 items, insert "Vega"
+            const removedStars = stars.splice(1, 2, "Vega");
+
+            console.log(stars);        // ["Sun", "Vega", "Rigel"] (MODIFIED!)
+            console.log(removedStars); // ["Sirius", "Betelgeuse"]
+        }
+    }
+
+    // searching methodss
+
+    includes
+    {
+        use
+        {
+            includes(val)
+            check whether the given val exist or not
+            return ->boolean
+        }
+        code
+        {
+            const ids = [101, 102, 103, 104];
+
+            // Simple check
+            const hasAdmin = ids.includes(101); // true
+        }
+    }
+    // utility
+    indexof
+    {
+        use
+        {
+            indexOf(val)
+            finds the index of the given val inside the array  
+            return -> index / -1;
+        }
+        code
+        {
+            const ids = [101, 102, 103, 104];
+
+            // Simple check
+            const hasAdmin = ids.includes(101); // true
+            let admin_id = 104;
+            const  index_admin = ids.indexOf(admin_id); // 3
+        }
+    }
+    join
+    {
+        use
+        {
+            converts the array to the string 
+            used for generating urls 
+            when we fetch data from the backend we need to pass multiple tags so for that we need it
+        }
+        code
+        {
+            const tags = ["science", "space", "astronomy"];
+            const par_tag = tags.join(",");
+            const url= `https://api.galaxies.com/search?tags=${par_tag}`;
+        }
+    }
+    ...
+    {
+        uses{
+            spread operator / rest operator
+            ->making copies(without modifying)
+            -> merging arrays
+        }
+        code
+        {
+            const arr =[1,2,3,4,5];
+            // bad way to create a copy
+            const arr_copy_bad =arr;
+            arr.push(6);
+            const new_copy = [...arr];
+            // this will not modify the old array
+        }
+    }
+}

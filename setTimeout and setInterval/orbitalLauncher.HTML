@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbital Launch Commander</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mission-control-container">
+        <header>
+            <h1>🚀 ORBITAL LAUNCH SYSTEM // ISRO-COMMAND</h1>
+            <div class="system-status">SYSTEM: <span id="system-status-text">READY</span></div>
+        </header>
+
+        <div class="main-display">
+            <p class="label" id="T-status">T-MINUS</p>
+            <h2 id="countdown-display">10</h2>
+        </div>
+
+        <div class="telemetry-panel">
+            <div class="telemetry-box">
+                <p>VELOCITY</p>
+                <span id="velocity">0</span> <span class="unit"><span>m/s</span>
+            </div>
+            <div class="telemetry-box">
+                <p>ALTITUDE</p>
+                <span id="altitude">0</span> <span class="unit">m</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn" title="Press SPACE">INITIATE LAUNCH</button>
+            <button id="abort-btn" title="Press ESCAPE">ABORT MISSION</button>
+        </div>
+
+        <div class="log-container">
+            <h3>MISSION LOG:</h3>
+            <ul id="mission-log">
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
